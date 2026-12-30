@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Mulai dari Nol, Fase 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mulai dari Nol"><meta name="theme-color" content="#171310"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#171310;color:#f6eee2;font:600 15px/1.45 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overscroll-behavior:none}
+#p{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#p.geser{cursor:grabbing}canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none;padding:var(--a) var(--r) var(--b) var(--l)}
+.atas{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pil{background:rgba(28,21,16,.58);border-radius:20px;padding:7px 14px;font-size:13px;font-variant-numeric:tabular-nums}
+.kel{display:flex;gap:6px;pointer-events:auto}
+button{font:inherit;font-size:13px;color:#f6eee2;background:rgba(28,21,16,.58);border:0;border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:#f0c987;color:#2b1d10}button:focus-visible{outline:2px solid #f0c987;outline-offset:2px}
+#ana{position:absolute;left:calc(var(--l) + 8px);bottom:calc(var(--b) + 4px);width:124px;height:124px;border-radius:50%;background:rgba(28,21,16,.28);border:2px solid rgba(246,238,226,.42);display:none}
+#ana i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(246,238,226,.82)}
+.sentuh #ana{display:block}
+#pet{position:absolute;left:50%;bottom:calc(var(--b) + 6px);transform:translateX(-50%);text-align:center;transition:opacity .5s;max-width:46%}
+#muat{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#171310;transition:opacity .7s;text-align:center;padding:24px}
+#muat h1{font-size:26px;font-weight:700;letter-spacing:-.01em}#bar{width:220px;height:6px;border-radius:3px;background:#3a2f26;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#f0c987}
+#ket{color:#cdbfae;font-size:14px;max-width:34ch}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/loaders/":"./"}}</script>
+</head><body>
+<div id="p"><canvas id="c"></canvas>
+<div id="hud"><div class="atas"><div class="pil" id="fps">-- FPS</div>
+<div class="kel"><button id="kKamar">Kamar</button><button id="kGang">Gang</button><button id="kGoyang" aria-pressed="true">Goyang langkah</button></div></div>
+<div id="ana"><i></i></div><div class="pil" id="pet"></div></div>
+<div id="muat"><h1>Kos Melati</h1><div id="bar"><i></i></div><div id="ket">Memuat kamar dan gang</div></div></div>
+<script type="module" src="./main.js"></script><script>if('serviceWorker'in navigator&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
