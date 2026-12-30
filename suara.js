@@ -13,17 +13,17 @@ function hewan(){if(!c)return;const t=now();if(wk==='malam'){if(Math.random()<.7
  else if(wk==='pagi'){if(Math.random()<.5){const f=2400+Math.random()*1400;for(let k=0;k<2+Math.random()*4;k++){const o=nada(f,t+k*.13,.1,.03,gHewan);o.frequency.linearRampToValueAtTime(f*(1.15+Math.random()*.25),t+k*.13+.08)}}}
  else if(Math.random()<.1){nada(392,t,.18,.03,gHewan,'triangle');nada(330,t+.22,.3,.03,gHewan,'triangle')}}
 export const S={
- mulai(){if(c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;c=new A();c.resume();induk=c.createDynamicsCompressor();induk.connect(c.destination);sMus=c.createGain();const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;sMus.gain.value=0;sMus.connect(lp).connect(induk);sSua=gn(1,induk);sEfek=gn(1,induk);
+ mulai(){if(c)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;c=new A();c.resume();induk=c.createDynamicsCompressor();induk.connect(c.destination);sMus=c.createGain();const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1700;sMus.gain.value=.4;sMus.connect(lp).connect(induk);sSua=gn(1,induk);sEfek=gn(1,induk);
   bufD=c.createBuffer(1,c.sampleRate*3,c.sampleRate);const d=bufD.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.96+(Math.random()*2-1)*.2;d[i]=l}
   gKipas=gn(0,sSua);derau(420,.6,'bandpass',gKipas);const h=c.createOscillator();h.frequency.value=98;h.connect(gn(.05,gKipas));h.start();
   gLuar=gn(.1,sSua);const b=derau(260,.4,'lowpass',gLuar),o=c.createOscillator();o.frequency.value=.07;o.connect(gn(130,b.frequency));o.start();gHewan=gn(1,sSua);
   bar();tMus=setInterval(bar,4200);tHew=setInterval(hewan,900);document.addEventListener('visibilitychange',()=>document.hidden?c.suspend():c.resume());S.waktu(wk)},
  waktu(w){wk=w;if(c)ke(gLuar,{pagi:.16,siang:.2,sore:.22,malam:.08}[w])},
- kipas(v){if(c)ke(gKipas,v,.35)},
- musik(v){if(c)ke(sMus,v?.3:0,1)},suasana(v){if(c)ke(sSua,v?1:0)},
+ kipas(v){if(c)ke(gKipas,v===true?.1:+v||0,.35)},
+ musik(v){if(c)ke(sMus,v?.4:0,.6)},suasana(v){if(c)ke(sSua,v?1:0)},
  klik(){if(c)nada(1500,now(),.04,.05,sEfek,'square',.001)},
  ketik(){if(!c)return;const g=c.createGain(),t=now();g.gain.setValueAtTime(.16+Math.random()*.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.035);g.connect(sSua);derau(2100+Math.random()*900,1.2,'bandpass',g,.05)},
- dering(v,m){clearInterval(tDer);if(!c)return;ke(sMus,v?.12:m?.55:0,.15);if(!v)return;const satu=()=>{const t=now();[76,79,83,79,76,81,84].forEach((n,i)=>{nada(hz(n),t+i*.15,.38,.16,sEfek,'sine',.004);nada(hz(n)*3,t+i*.15,.12,.03,sEfek)});for(let k=0;k<2;k++){const g=gn(.05,sEfek);const o=c.createOscillator();o.type='square';o.frequency.value=150;o.connect(g);o.start(t+k*.6);o.stop(t+k*.6+.4)}};satu();tDer=setInterval(satu,2200)},
+ dering(v,m){clearInterval(tDer);if(!c)return;ke(sMus,v?.12:m?.4:0,.15);if(!v)return;const satu=()=>{const t=now();[76,79,83,79,76,81,84].forEach((n,i)=>{nada(hz(n),t+i*.15,.38,.16,sEfek,'sine',.004);nada(hz(n)*3,t+i*.15,.12,.03,sEfek)});for(let k=0;k<2;k++){const g=gn(.05,sEfek);const o=c.createOscillator();o.type='square';o.frequency.value=150;o.connect(g);o.start(t+k*.6);o.stop(t+k*.6+.4)}};satu();tDer=setInterval(satu,2200)},
  balon(n){if(!c)return;const f=n==='S'?300:n==='Bapak'?150:380;for(let i=0;i<3;i++)nada(f*(1+Math.random()*.25),now()+i*.075,.07,.05,sEfek,'triangle',.008)},
  langkah(k=1){if(!c)return;const g=c.createGain(),t=now();g.gain.setValueAtTime(.2*k,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);g.connect(sSua);derau(420+Math.random()*160,.9,'bandpass',g,.1)},
  uang(){if(c)[988,1319].forEach((f,i)=>nada(f,now()+i*.07,.2,.07,sEfek,'triangle',.004))},

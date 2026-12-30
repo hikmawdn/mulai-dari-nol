@@ -26,15 +26,3 @@ umum:[
 {d:[['T','Kamu yang di kamar tengah? Kipasmu kedengaran sampai rumahku.']],p:[['Maaf, kipasnya senior.',[['T','Hormati. Dia sudah bekerja lebih lama dari kita.']]],['Itu bukan kipas, itu semangat kerjaku.',[['T','Semangatmu perlu diberi oli.']],{energi:2}]]},
 {d:[['T','Aku desainer lepas. Klien minta logo yang simpel tapi ramai.'],['S','Terus kamu buat apa?'],['T','Aku buat kopi dulu.']],p:[['Aku juga kerja lepas.',[['T','Turut berduka. Eh, maksudku, selamat!']]],['Coba kirim lingkaran.',[['T','Sudah. Katanya kurang bulat.']],{energi:3}]]},
 {d:[['T','Tahu rahasia gang ini? Kucing oranye itu yang sebenarnya jadi RT.']],p:[['Pak RT tahu?',[['T','Tahu. Beliau wakilnya.']],{energi:2}],['Mana kucingnya?',[['T','Lagi rapat. Di atas genteng.']]]]}]}};
-export function mulaiObrol(M,$){
-const lp=$('#obrol'),tj=$('#jawab'),bT=$('#bT'),bS=$('#bS');let q=null,lanjut=null,pasti=0;
-const pasang=()=>{if(!q)return;const p=M.layar(q);// balon orang di samping kepalanya
-const w=bT.offsetWidth,h=bT.offsetHeight,W=lp.clientWidth,H=lp.clientHeight,kanan=p[0]<W*.5;let x=kanan?p[0]+Math.max(46,W*.075):p[0]-w-Math.max(46,W*.075);x=Math.max(14,Math.min(W-w-14,x));const y=Math.max(14,Math.min(H*.5,p[1]-h*.55));bT.style.transform=`translate(${x}px,${y}px)`;bT.classList.toggle('kiri',kanan)};
-const kata=(s,t)=>{const b=s==='S'?bS:bT;b.querySelector('span').textContent=t;b.classList.remove('ada');void b.offsetWidth;b.classList.add('ada');if(s!=='S'){q.b.bicara=Math.min(4,1+t.length*.045)}M.bunyi?.balon(s==='S'?'S':q.k==='rt'?'Bapak':'T')};
-const baca=()=>new Promise(r=>{pasti=performance.now();lanjut=()=>{if(performance.now()-pasti<260)return;lanjut=null;r()}});
-const pilih=L=>new Promise(r=>{tj.innerHTML='';L.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=e=>{e.stopPropagation();tj.innerHTML='';r(i)};tj.append(b)});tj.firstChild?.focus({preventScroll:true})});
-lp.addEventListener('click',()=>lanjut?.());addEventListener('keydown',e=>{if(!q||e.repeat)return;if(/^(Space|Enter|KeyF)$/.test(e.code)&&lanjut){e.preventDefault();lanjut()}else if(/^Digit[1-4]$/.test(e.code))tj.children[+e.code[5]-1]?.click()});
-return{get aktif(){return!!q},pasang,
-async main(orang,f){if(q)return;q=orang;q.obrol=true;M.lepasSemua();M.beku=true;M.lihat=q;$('#hud').classList.add('sembunyi');lp.style.setProperty('--bt',q.o.balon);lp.style.setProperty('--tt',q.o.tinta);bT.querySelector('b').textContent=q.o.nama;bT.classList.remove('ada');bS.classList.remove('ada');tj.innerHTML='';lp.classList.add('buka');
-const urut=async d=>{for(const[s,t]of d){kata(s,t);if(s==='S')bT.classList.remove('ada');else bS.classList.remove('ada');await baca()}};
-try{await f({kata,baca,pilih,urut})}finally{q.obrol=false;q.b.bicara=0;q=null;M.lihat=null;lp.classList.remove('buka');M.beku=false;$('#hud').classList.remove('sembunyi')}}}}

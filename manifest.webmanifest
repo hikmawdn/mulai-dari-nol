@@ -1,13 +1,13 @@
 {
- "name": "Mulai dari Nol, Fase 1",
+ "name": "Mulai dari Nol",
  "short_name": "Mulai dari Nol",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
- "orientation": "landscape",
  "background_color": "#171310",
  "theme_color": "#171310",
  "lang": "id",
+ "orientation": "landscape",
  "icons": [
   {
    "src": "ikon-192.png",

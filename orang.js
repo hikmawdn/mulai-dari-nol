@@ -33,6 +33,7 @@ const q={k,o,t,b,g,uSH,s,x:0,y:0,yaw:0,maju:1,obrol:false};this.L.push(q);this.S
 tempat(q){const p=q.p=q.o.jadwal(this.w);q.x=p.x;q.y=p.y;q.yaw=(p.arah+90)*Math.PI/180;q.b.main(p.g);q.s.visible=p.g!=='duduk'&&q.k!=='tini';this.pasang(q)}
 pasang(q){q.g.position.set(q.x,(q.p.dy||0),-q.y);q.g.rotation.y=q.yaw}
 suasana(w){this.w=w;for(const q of this.L){this.tempat(q);for(const m of q.t.mats)m.envMap=this.M.env?.(q.p.z)||null;isiSH(q.uSH,q.x,q.y,1.35,w,q.p.z)}}
+ukuran(j){ukuran=j}
 cari(k){return this.L.find(q=>q.k===k)}
 kepala(q,v){return q.t.tul.Head.getWorldPosition(v).add(V(0,.09,0))}
 halang(x,y){for(const q of this.L)if(q.k!=='tini'&&Math.hypot(q.x-x,q.y-y)<(q.p.g==='duduk'?.45:.38))return true;return false}

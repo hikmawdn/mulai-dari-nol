@@ -1,9 +1,11 @@
 // Tokoh dari Microsoft Rocketbox Avatar Library (lisensi MIT), diringkas dan dilembutkan untuk game ini.
 import * as T from 'three';
 const V=(x,y,z)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion(),dek=(s,C)=>new C(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+// satu berkas per tokoh: [panjang kepala][kepala JSON][isi]
+const simpanan={};const paket=id=>simpanan[id]??=fetch(`./tokoh_${id}.bin`).then(r=>{if(!r.ok)throw Error('tokoh '+id+' '+r.status);return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));return f=>h[f]&&new Uint8Array(b,4+n+h[f][0],h[f][1])}).catch(e=>{delete simpanan[id];throw e});
 export async function buatTokoh(id,warna=''){
- const D=await(await fetch(`${id}.json`)).json(),ld=new T.TextureLoader(),k=id+warna;
- const tx=async(f,s)=>{try{const t=await ld.loadAsync(f);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}catch(e){return null}};
+ const Pk=await paket(id),D=JSON.parse(new TextDecoder().decode(Pk(`${id}.json`))),ld=new T.TextureLoader(),k=id+warna;
+ const tx=async(f,s)=>{try{const d=Pk(f);if(!d)return null;const u=URL.createObjectURL(new Blob([d],{type:f.endsWith('webp')?'image/webp':'image/jpeg'})),t=await ld.loadAsync(u);URL.revokeObjectURL(u);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}catch(e){return null}};
  const punyaOp=D.f[2].length>0,[bw,kw,op,bn,kn]=await Promise.all([tx(`${k}_body.jpg`,1),tx(`${k}_head.webp`,1),punyaOp?tx(`${k}_op.webp`,1):null,tx(`${id}_body_n.jpg`),tx(`${id}_head_n.jpg`)]);
  if(!bw||!kw)throw Error('tekstur tokoh gagal dimuat');
  const akar=new T.Group(),tul={},ist={};
