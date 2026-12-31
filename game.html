@@ -163,6 +163,9 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-we
 /* obrolan: tombol sapa di bawah, pesan di atas, jawaban menunggu kalimat selesai */
 #aksiD{top:auto;bottom:max(18px,4.6vh);transform:translateX(-50%)}#petD{bottom:auto;top:72px}
 .balon .sdh{color:inherit}.balon .blm{visibility:hidden}#komik.nulis #jwb{visibility:hidden}
+/* tanda versi dan pembaruan */
+#hmHome nav{align-items:center}#hmV{margin-left:auto;padding:0 12px;color:#dccbb3;font-size:14px;font-weight:600}
+#awal #hmU{position:fixed;right:max(20px,calc(var(--sr,0px) + 10px));top:18px;border:0;border-radius:14px;padding:0 18px;min-height:46px;font:800 16px/1.2 Nunito,system-ui,sans-serif;background:var(--emas);color:#2b1d10;cursor:pointer}#awal #hmU:disabled{background:var(--kaca);color:var(--krem);font-weight:600;cursor:default}
 </style>
 <script type="importmap">{"imports": {"three": "./three.module.js", "three/addons/controls/OrbitControls.js": "./OrbitControls.js", "three/addons/environments/RoomEnvironment.js": "./RoomEnvironment.js", "three/addons/geometries/RoundedBoxGeometry.js": "./RoundedBoxGeometry.js", "three/addons/loaders/GLTFLoader.js": "./GLTFLoader.js", "three/addons/loaders/RGBELoader.js": "./RGBELoader.js"}}</script>
 </head><body>
@@ -173,7 +176,7 @@ body{font-family:Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-we
 <button id="kabar" hidden></button>
 <div id="komik" hidden><svg aria-hidden="true"></svg><div id="bls" aria-live="polite"></div><div id="jwb"></div></div>
 <section id="hp" aria-label="HP tokoh" hidden><div id="ly"></div></section>
-<div id="awal"><section id="hmHome"><h1>Mulai dari Nol</h1><p>Hidupmu, dari halaman rumah sampai punya rumah.</p><div id="hmS"></div><nav><button type="button" id="hmA">Pengaturan</button><button type="button" id="hmB">Cadangkan cerita</button></nav></section>
+<div id="awal"><section id="hmHome"><h1>Mulai dari Nol</h1><p>Hidupmu, dari halaman rumah sampai punya rumah.</p><div id="hmS"></div><nav><button type="button" id="hmA">Pengaturan</button><button type="button" id="hmB">Cadangkan cerita</button><small id="hmV">Versi 10</small></nav><button type="button" id="hmU" hidden></button></section>
 <form id="form" hidden><h2 id="hmJd"></h2><p id="hmKt"></p>
 <div id="lk1"><fieldset><legend>Tokoh</legend><div id="orang"></div></fieldset><fieldset id="krf" hidden><legend>Warna kerudung</legend><div id="krd"></div></fieldset><label class="j" for="nama">Nama</label><input type="text" id="nama" maxlength="18" autocomplete="off" placeholder="Tulis nama bebas"></div>
 <div id="lk2" hidden><div id="kelH"></div></div>
@@ -719,7 +722,7 @@ async function siapKampung(){if(!L5){L5=buatKampung({T,M,box,cyl,tex,kain,kayu,b
 const skalaU=(u,d=0)=>{const x=umurH()+d,h=tinggiA(x);return h?h/1.15:Math.min(1,.88+(x-13)*.024)},umurH=()=>22+(G.hari-G.mulai)/365.25;
 const tubuhAnak=()=>tokohPakai[0]==='a5'?'c2':tokohPakai[0][0]==='b'?'d1':'c1';
 let tubuhKini='';async function pakaiTubuh(){const kc=umurH()<12.9,id=kc?tubuhAnak():tokohPakai[0],kr=kc?'':tokohPakai[1];if(tubuhKini!==id){jk=id[0]==='b'?'m':'f';await muatGerak(jk);const t=await buatTokoh(id,kr);if(tk){tk.akar.removeFromParent();tk.mesh.geometry.dispose()}tk=t;bdn=new Badan(t,jk);tubuhKini=id}tk.akar.scale.setScalar(skalaU());$('muka').src=kc?`w_${id}.jpg`:fotoTk(...tokohPakai)}
-async function masukKampung(x=-6.2){if(pakaiDesa())try{return await masukDesa(x>0?'pamit':'kamar')}catch(e){console.error(e);desaGagal=true;lepasDesa();L5=null}await siapKampung();masukJalan('kampung',x,.5);gambarHud()}
+async function masukKampung(x=-6.2){if(pakaiDesa())try{return await masukDesa(x>0?'pamit':'teras')}catch(e){console.error(e);desaGagal=true;lepasDesa();L5=null}await siapKampung();masukJalan('kampung',x,.5);gambarHud()}
 const pergiK=(t,f)=>()=>pergiKe(t[1],t[2],f);
 function gerakKampung(dt){for(const k in kmp){const o=kmp[k],a=o.t.akar,j=Math.hypot(posX-a.position.x,posZ-a.position.z),r=j<2.4?hadap(o.t,posX,posZ):o.ry;let e=r-a.rotation.y;e=Math.atan2(Math.sin(e),Math.cos(e));a.rotation.y+=e*Math.min(1,dt*4);if(Math.abs(posX-a.position.x)<9){o.b.main(ngobrol&&o.b.bicara>0&&a.scale.x*o.b.r>.85?'obrol':'diam');o.b.maju(dt)}}
  const w=jam.elapsedTime;for(const o of ayam){const u=o.userData;if((u.j-=dt)<0){u.x=1.7+Math.random()*4.6;u.z=-1.2+Math.random()*2.8;u.j=3+Math.random()*6}const dx=u.x-o.position.x,dz=u.z-o.position.z,d=Math.hypot(dx,dz);if(d>.06&&!still){const q=Math.min(d,dt*.55);o.position.x+=dx/d*q;o.position.z+=dz/d*q;let e=Math.atan2(dx,dz)-o.rotation.y;e=Math.atan2(Math.sin(e),Math.cos(e));o.rotation.y+=e*Math.min(1,dt*6);o.position.y=L5.Y+Math.abs(Math.sin(w*13+u.x))*.018;o.rotation.x=0}else{o.position.y=L5.Y;o.rotation.x=Math.max(0,Math.sin(w*3+u.x*5))*.42}}
@@ -882,6 +885,10 @@ let jalanH=false;$('form').onsubmit=async e=>{e.preventDefault();if(jalanH)retur
 async function lanjutC(d){if(jalanH)return;jalanH=true;nama=d.nama;Object.assign(G,d.G);if(d.G.menit===undefined)G.menit={pagi:420,sore:960,malam:1140}[G.jam]||420;lengkapiT();nilai=G.nilai;mutasi=G.mutasi;if(G.pacar&&G.jadi===null)G.jadi=G.hari;siapGenerasi();for(const x of d.utas||[]){let u=utas.find(u=>u.id===x.id);if(!u){const o=kenal.find(o=>o.id===x.id);if(!o)continue;u=tambahKenal(o)}u.p=x.p;u.s=x.s;u.baru=x.baru}
  if(await masuk(d.tk[0],d.tk[1])){if(G.bocah){if(!G.latar){gantiJam('pagi');return mulaiBocah()}return gelapkan(async()=>{gantiJam(G.jam);await masukKampung(-6.2);setTimeout(()=>ringkasT(()=>G.sem===24&&!G.jalur?lulusan('SMA'):G.jatah===jatahMaks()&&!G.acr.length?mulaiAcara():tutupPanel()),400)})}if(G.rumah){await new Promise(r=>gelapkan(async()=>{await masukRumah();r()}))}setPaket(!!G.paket);gantiJam(G.jam,1);ringkasT(()=>{tutupPanel();if(G.telepon<=G.hari)setTimeout(mulaiDering,9000)})}}
 $('nama').oninput=()=>$('gagal').textContent='';
+
+// pembaruan: halaman luar memberi tahu saat versi baru sedang diunduh atau sudah siap
+const tandaBaru=v=>{const b=$('hmU');if(!b)return;b.hidden=!v;b.disabled=v!=='siap';b.textContent=v==='siap'?'Versi baru siap, muat ulang':'Mengunduh versi baru';b.onclick=()=>{b.disabled=true;b.textContent='Memuat ulang';parent.postMessage('muat-ulang',location.origin)}};
+addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.versi!==undefined)tandaBaru(e.data.versi)});if(parent!==window)try{tandaBaru(parent.versiBaru||'')}catch(e){}
 L2.waktu('malam');
 // ---------- Dunia realistis: kamar kos, gang, dan warung dengan kamera orang pertama ----------
 const orangD=k=>{const q=Dn?.orang.cari(k);if(q)q.diri=0;return q||null};
