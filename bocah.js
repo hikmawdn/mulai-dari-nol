@@ -1,9 +1,9 @@
 // Cerita masa kecil, umur 6 sampai 21. Satu giliran = satu semester.
 export const latarK={
-petani:{t:'Keluarga petani',d:'Uang jajan kecil, tapi nasi tidak pernah habis. Bahagia +8.',jajan:45000,e:{Bahagia:8},bantu:['Bantu Bapak di sawah','Kamu mengusir burung. Burungnya pindah ke sawah sebelah, lalu kembali.'],bekal:700000,uang:5000},
-warung:{t:'Keluarga pemilik warung',d:'Belajar berhitung dari uang kembalian. Uang jajan lumayan.',jajan:75000,e:{Bahagia:3},bantu:['Jaga warung bareng Bapak','Kamu melayani tujuh pembeli dan memakan dua permen. Bapak mencatat semuanya.'],bekal:1000000,uang:15000},
-guru:{t:'Keluarga guru',d:'Buku ada di mana-mana, termasuk di dapur. Pintar +8.',jajan:80000,e:{Keahlian:8},bantu:['Bantu Bapak menyampul buku','Tiga puluh buku rapi. Satu di antaranya tersampul bersama penggaris.'],bekal:1100000,uang:10000},
-pegawai:{t:'Keluarga pegawai',d:'Uang jajan paling besar, tapi orang tua sering lembur. Dekat orang tua -10.',jajan:125000,e:{Ortu:-10},bantu:['Cuci motor bareng Bapak','Motornya bersih. Kamu basah. Bapak pura-pura tidak sengaja.'],bekal:1500000,uang:25000}};
+petani:{t:'Keluarga petani',d:'Hidup mengikuti musim: tanam, hama, panen, paceklik. Uang jajan naik turun, panen raya meriah, dan Bapak ada di sawah sampai sore. Bahagia +8.',jajan:45000,e:{Bahagia:8},bantu:['Bantu Bapak di sawah','Kamu mengusir burung. Burungnya pindah ke sawah sebelah, lalu kembali.'],bekal:700000,uang:5000},
+warung:{t:'Keluarga pemilik warung',d:'Rumah tidak pernah sepi pembeli. Ada kulakan, buku utang, dan saingan di seberang. Uang jajan ikut ramai sepinya warung.',jajan:75000,e:{Bahagia:3},bantu:['Jaga warung bareng Bapak','Kamu melayani tujuh pembeli dan memakan dua permen. Bapak mencatat semuanya.'],bekal:1000000,uang:15000},
+guru:{t:'Keluarga guru',d:'Buku ada di mana-mana, dan semua orang tahu nilaimu. Gaji Bapak kadang terlambat, tapi orang tua punya waktu untukmu. Pintar +8.',jajan:80000,e:{Keahlian:8},bantu:['Bantu Bapak menyampul buku','Tiga puluh buku rapi. Satu di antaranya tersampul bersama penggaris.'],bekal:1100000,uang:10000},
+pegawai:{t:'Keluarga pegawai',d:'Uang jajan paling besar, tapi rumah sering kosong sampai malam. Kamu belajar mengunci pintu dan masak sendiri. Dekat orang tua -10.',jajan:125000,e:{Ortu:-10},bantu:['Cuci motor bareng Bapak','Motornya bersih. Kamu basah. Bapak pura-pura tidak sengaja.'],bekal:1500000,uang:25000}};
 export const celengan=[
 {id:'komik',t:'Komik bekas',h:12000,e:{Bahagia:5},k:'Halaman terakhirnya hilang. Kamu mengarang sendiri akhirnya, dan akhirnya bagus.',ulang:1},
 {id:'hadiah',t:'Hadiah untuk Ibu',h:35000,e:{Ortu:10,Bahagia:3},k:'Jepit rambut warna hijau. Ibu memakainya ke pasar, ke arisan, dan ke dapur.',ulang:1},
