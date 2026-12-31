@@ -1,18 +1,19 @@
 // Orang di gang dan tangan pemain. Cahayanya diambil dari titik ukur (ukur.json), jadi ikut pagi, siang, sore, dan malam.
 import * as T from 'three';
 import {buatTokoh} from './tokoh.js';
-const V=(x,y,z)=>new T.Vector3(x,y,z),klip={},qA=new T.Quaternion(),qB=new T.Quaternion();let jam=0,ukuran=null;
-async function muatGerak(j){if(klip[j])return;const d=await(await fetch(`./gerak_${j}.json`)).json();for(const k in d){d[k].Q=new Int16Array(Uint8Array.from(atob(d[k].q),c=>c.charCodeAt(0)).buffer);delete d[k].q}klip[j]=d}
+const V=(x,y,z)=>new T.Vector3(x,y,z),klip={},qA=new T.Quaternion(),qB=new T.Quaternion();let jam=0,ukuran=null;export const maju_=d=>{jam+=d};
+export async function muatGerak(j){if(klip[j])return;const d=await(await fetch(`./gerak_${j}.json`)).json();for(const k in d){d[k].Q=new Int16Array(Uint8Array.from(atob(d[k].q),c=>c.charCodeAt(0)).buffer);delete d[k].q}klip[j]=d}
 const titikUkur=async()=>ukuran??=await(await fetch('./ukur.json')).json();
 // ---- bahan yang diterangi titik ukur
 export function terangi(m,uSH,opsi={}){m.envMapIntensity=opsi.pantul??.5;m.onBeforeCompile=s=>{s.uniforms.uSH=uSH;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uSH[9];').replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
 iblIrradiance=vec3(0.);{vec3 n=normalize((vec4(normal,0.)*viewMatrix).xyz);
 vec3 e=uSH[0]+uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x+uSH[4]*n.x*n.y+uSH[5]*n.y*n.z+uSH[6]*(3.*n.z*n.z-1.)+uSH[7]*n.x*n.z+uSH[8]*(n.x*n.x-n.y*n.y);
 e=max(e,uSH[0]*.25);irradiance+=mix(e,uSH[0],.18)*3.14159;radiance*=clamp(dot(uSH[0],vec3(.33))*2.,.05,1.);}`)};m.customProgramCacheKey=()=>'orang';m.needsUpdate=true}
+export const pakaiUkuran=j=>ukuran=j;
 export const kosongSH=()=>({value:Array.from({length:9},()=>V(0,0,0))});
 export function isiSH(uSH,x,y,z,w,kedap){if(!ukuran||!ukuran.sh[w])return;const L=ukuran.t.map((t,i)=>[t[3]===kedap||!kedap?Math.hypot(t[0]-x,t[1]-y,(t[2]-z)*.6):1e9,i]).sort((a,b)=>a[0]-b[0]).slice(0,3),b=L.map(l=>1/(l[0]*l[0]+.02)),j=b[0]+b[1]+b[2],S=ukuran.sh[w];for(let k=0;k<9;k++){const v=uSH.value[k].set(0,0,0);L.forEach((l,i)=>{const s=S[l[1]],q=b[i]/j;v.x+=s[k*3]*q;v.y+=s[k*3+1]*q;v.z+=s[k*3+2]*q})}}
 // ---- gerak tubuh
-class Badan{constructor(t,j){this.t=t;this.j=j;this.k=null;this.w=0;this.b=1;this.lama={};this.bicara=0;this.kd=2;this.tol=0;this.ang=0}
+export class Badan{constructor(t,j){this.t=t;this.j=j;this.k=null;this.w=0;this.b=1;this.lama={};this.bicara=0;this.kd=2;this.tol=0;this.ang=0}
 main(n){if(this.k===n)return;const a=!this.k;for(const b in this.t.tul)this.lama[b]=this.t.tul[b].quaternion.clone();this.lp=this.t.tul.akar.position.clone();this.k=n;this.w=n==='jalan'?0:Math.random()*2;this.b=a?1:0}
 maju(dt,laju=1){const c=klip[this.j][this.k],t=this.t,N=c.n,L=c.t.length;this.w=(this.w+dt*laju)%(N/c.fps);const f=this.w*c.fps,a=Math.floor(f)%N,b=(a+1)%N,u=f-Math.floor(f);this.b=Math.min(1,this.b+dt/.35);
 c.t.forEach((n,i)=>{const o=t.tul[n];if(!o)return;const x=(a*L+i)*4,y=(b*L+i)*4;qA.set(c.Q[x],c.Q[x+1],c.Q[x+2],c.Q[x+3]).normalize();qB.set(c.Q[y],c.Q[y+1],c.Q[y+2],c.Q[y+3]).normalize();qA.slerp(qB,u);if(this.b<1&&this.lama[n])o.quaternion.slerpQuaternions(this.lama[n],qA,this.b);else o.quaternion.copy(qA)});
@@ -37,7 +38,7 @@ ukuran(j){ukuran=j}
 cari(k){return this.L.find(q=>q.k===k)}
 kepala(q,v){return q.t.tul.Head.getWorldPosition(v).add(V(0,.09,0))}
 halang(x,y){for(const q of this.L)if(q.k!=='tini'&&Math.hypot(q.x-x,q.y-y)<(q.p.g==='duduk'?.45:.38))return true;return false}
-tiap(d,b){jam+=d;for(const q of this.L){if(!q.p)continue;const dx=b.x-q.x,dy=b.y-q.y,r=Math.hypot(dx,dy),jauh=b.x<3.3&&b.y>-.05?q.k!=='rani'&&q.k!=='tini'?false:q.x>6:false;q.g.visible=!jauh&&!(b.y>.6&&q.x>4);if(!q.g.visible)continue;
+tiap(d,b){maju_(d);for(const q of this.L){if(!q.p)continue;const dx=b.x-q.x,dy=b.y-q.y,r=Math.hypot(dx,dy),jauh=b.x<3.3&&b.y>-.05?q.k!=='rani'&&q.k!=='tini'?false:q.x>6:false;q.g.visible=!jauh&&!(b.y>.6&&q.x>4);if(!q.g.visible)continue;
 let laju=1;if(q.p.jalur){const[A,B]=q.p.jalur,T_=q.maju>0?B:A,berhenti=q.obrol||r<1.15;if(berhenti){q.b.main('diam');q.tujuYaw=Math.atan2(dx,-dy)}else{q.b.main('jalan');const l=1.02,ex=T_[0]-q.x;if(Math.abs(ex)<.2)q.maju*=-1;else q.x+=Math.sign(ex)*l*d;q.tujuYaw=Math.sign(ex)>0?Math.PI/2:-Math.PI/2;laju=.95}
 let s=q.tujuYaw-q.yaw;s=Math.atan2(Math.sin(s),Math.cos(s));q.yaw+=s*Math.min(1,d*4);this.pasang(q);if((q.hit=(q.hit||0)+d)>.25){q.hit=0;isiSH(q.uSH,q.x,q.y,1.35,this.w,'G')}}
 else if(q.p.g!=='duduk'){const tj=q.obrol?Math.atan2(dx,-dy):(q.p.arah+90)*Math.PI/180;let s=tj-q.yaw;s=Math.atan2(Math.sin(s),Math.cos(s));if(Math.abs(s)>.002){q.yaw+=s*Math.min(1,d*4);this.pasang(q)}}

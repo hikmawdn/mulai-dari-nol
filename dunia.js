@@ -12,7 +12,7 @@ export async function buatDunia({menit:D0,R,ukuran,sentuh,lapis,ana,maju:lapor=(
 const S=new T.Scene(),K=new T.PerspectiveCamera(64,1,.04,90);K.rotation.order='YXZ';S.add(K);let L=1,H=1;
 const ukur=()=>{[L,H]=ukuran();K.aspect=L/H;K.fov=L/H>1.9?58:L/H<1.2?72:64;K.updateProjectionMatrix()};ukur();
 // ---- muat berkas dengan kemajuan
-const jejak={},besar={'dunia.glb':18e6,'peta.json':1.6e5,suasana:3.5e6};let hitung=true;
+const jejak={},besar={'dunia.glb':18e6,'peta.json':1.6e5,suasana:3.5e6};let hitung=true,ukurKota=null;
 const catat=(n,v)=>{if(!hitung)return;jejak[n]=v;let a=0,b=0;for(const k in besar){b+=besar[k];a+=besar[k]*Math.min(1,jejak[k]||0)}lapor(a/b)};
 const ambil=async(n,kn=n)=>{const r=await fetch('./'+n);if(!r.ok)throw Error(n+' '+r.status);if(!r.body)return r.arrayBuffer();const t=[],d=r.body.getReader();let k=0;for(;;){const{done,value}=await d.read();if(done)break;t.push(value);k+=value.length;catat(kn,k/(besar[kn]||4e6))}catat(kn,1);return new Blob(t).arrayBuffer()};
 // dunia.glb dipecah 4 supaya muat di unggahan GitHub, disatukan lagi di sini
@@ -57,7 +57,7 @@ const barang={};// salinan barang dari game: tanaman, karpet, tumblr, rak, poste
 const TEMPATB={tanaman:[1.88,0,-.24,0,.9],karpet:[1.74,.014,-2.05,Math.PI/2,.72],rak:[.13,0,-1.17,Math.PI/2,.8],poster:[.012,1.78,-1.17,Math.PI/2,.95],tumblr:[2.0,0,-1.95,0,1]};
 const setBarang=(punya,asal)=>{for(const k in TEMPATB){if(punya[k]&&!barang[k]&&asal[k]){const g=asal[k].clone(true),a=TEMPATB[k];const lt=[];g.traverse(o=>{if(o.isLight)lt.push(o)});lt.forEach(o=>o.removeFromParent());g.position.set(a[0],a[1],a[2]);g.rotation.set(0,a[3],0);g.scale.setScalar(a[4]);g.visible=true;barang[k]=tempel(g,Math.min(2.6,a[0]+.5),Math.max(.6,-a[2]),'R',{salin:1})}if(barang[k])barang[k].g.visible=!!punya[k]}};
 // ---- muat
-const wAwal=waktuDari(D0);const[g,pt,d]=await Promise.all([ambilDunia(),ambil('peta.json'),muatSuasana(wAwal)]);peta=JSON.parse(new TextDecoder().decode(pt));await fetch('./ukur.json').then(r=>r.json()).then(j=>orang.ukuran(j));
+const wAwal=waktuDari(D0);const[g,pt,d]=await Promise.all([ambilDunia(),ambil('peta.json'),muatSuasana(wAwal)]);peta=JSON.parse(new TextDecoder().decode(pt));await fetch('./ukur.json').then(r=>r.json()).then(j=>{ukurKota=j;orang.ukuran(j)});
 const gl=await new GLTFLoader().register(q=>(q.textureLoader=new T.TextureLoader(),{name:'gambar'})).parseAsync(g,'./'),an=Math.min(sentuh?4:8,R.capabilities.getMaxAnisotropy());gl.scene.updateMatrixWorld(true);const simpul={};
 gl.scene.traverse(o=>{if(/^[RGWPK][01]$/.test(o.name))simpul[o.name]=o;if(!o.isMesh)return;const as=gl.parser.associations.get(o)||{};jala[as.meshes+'_'+(as.primitives||0)]=o.geometry});
 for(const n in simpul){const a=n[0],lm=n[1]==='1',D='RPK'.includes(a),z=D?'R':a;simpul[n].traverse(o=>{if(!o.isMesh)return;const m=o.material=o.material.clone();envMat[z].push(m);if(lm){lmMat[z].push(m);m.lightMap=d.rb}
@@ -98,15 +98,15 @@ const tx=(mx*c-my*s)*v,ty=(my*c+mx*s)*v,h=1-Math.exp(-d*9);me.vx+=(tx-me.vx)*h;m
 const n=Math.ceil(Math.hypot(me.vx,me.vy)*d/.03)||1;let kena=false;for(let i=0;i<n;i++){const X=me.x+me.vx*d/n,Y=me.y+me.vy*d/n;if(boleh(X,Y)){me.x=X;me.y=Y}else{kena=true;const e=.05;if(boleh(X,me.y))me.x=X;else if(boleh(X,me.y+e)){me.x=X;me.y+=e*.4}else if(boleh(X,me.y-e)){me.x=X;me.y-=e*.4}if(boleh(me.x,Y))me.y=Y;else if(boleh(me.x+e,Y)){me.y=Y;me.x+=e*.4}else if(boleh(me.x-e,Y)){me.y=Y;me.x-=e*.4}}}
 if(kena&&q>.5&&(me.x<-5.6||me.y>4.4||me.y<-9)&&performance.now()-ujung>9000){ujung=performance.now();D.pesan('Jalannya baru sampai sini dulu')}
 const k=Math.hypot(me.vx,me.vy),j0=me.j;me.j+=k*d;if(Math.floor(me.j*1.305)!==Math.floor(j0*1.305)&&k>.4)bunyi.langkah(k>2?1.2:.8);me.k+=((D.goyang?Math.min(1,k/1.5):0)-me.k)*Math.min(1,d*6)}
-let nadaLama=null;const D={badan,orang,tangan,pintu,kipas,K,S,zona,peka:1,goyang:true,beku:true,bolehLari:true,bergerak:false,aktif:false,lihat:null,pesan(){},ukur,boleh,lepasSemua,gantiSuasana,setBarang,paket(v){paket.visible=!!v},get suasana(){return suasana},get antre(){return antre},env:z=>kiniEnv[z],
+let nadaLama=null,lhS=null,lhT=0;/* pandangan berhenti setelah mengarah ke lawan bicara */const D={badan,orang,tangan,pintu,kipas,K,S,zona,peka:1,goyang:true,beku:true,bolehLari:true,bergerak:false,aktif:false,lihat:null,pesan(){},ukur,boleh,lepasSemua,gantiSuasana,setBarang,paket(v){paket.visible=!!v},get suasana(){return suasana},get antre(){return antre},env:z=>kiniEnv[z],
 taruh(n){const t=TEMPAT[n];Object.assign(badan,{x:t[0],y:t[1],yaw:t[2],pit:t[3],vx:0,vy:0});eks=null;lepasSemua()},
 layar(q){orang.kepala(q,vK).project(K);return[(vK.x*.5+.5)*L,(.5-vK.y*.5)*H]},
-masuk(){if(D.aktif)return;D.aktif=true;nadaLama=[R.toneMapping,R.toneMappingExposure];R.toneMapping=T.CustomToneMapping;eks=null;ukur()},
+masuk(){if(ukurKota)orang.ukuran(ukurKota);if(D.aktif)return;D.aktif=true;nadaLama=[R.toneMapping,R.toneMappingExposure];R.toneMapping=T.CustomToneMapping;eks=null;ukur()},
 keluar(){if(!D.aktif)return;D.aktif=false;lepasSemua();R.toneMapping=nadaLama[0]},
 tick(d){gerak(d);const me=badan;
 if(pintu.tutup!==pintu.mau){const s=Math.sign(pintu.mau-pintu.tutup);pintu.tutup=Math.max(0,Math.min(1,pintu.tutup+s*d*1.6));if(Math.abs(pintu.tutup-pintu.mau)<.001)pintu.tutup=pintu.mau}
 const pt=pintu.tutup*pintu.tutup*(3-2*pintu.tutup);uT.value=pt;pintu.poros.rotation.y=pt*88*Math.PI/180;kipas.laju+=(kipas.mau*17-kipas.laju)*Math.min(1,d*1.1);kipas.sudut+=kipas.laju*d;kipas.poros.quaternion.setFromAxisAngle(sumbu,kipas.sudut);
-if(D.lihat){const h=orang.kepala(D.lihat,vK),dx=h.x-me.x,dy=-h.z-me.y;let a=Math.atan2(-dx,dy)-me.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));me.yaw+=a*Math.min(1,d*5);me.pit+=(Math.atan2(h.y-.08-me.tinggi,Math.hypot(dx,dy))-me.pit)*Math.min(1,d*5)}
+if(D.lihat!==lhS){lhS=D.lihat;lhT=0}lhT+=d;if(D.lihat&&lhT<1.3){const h=orang.kepala(D.lihat,vK),dx=h.x-me.x,dy=-h.z-me.y;let a=Math.atan2(-dx,dy)-me.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));me.yaw+=a*Math.min(1,d*5);me.pit+=(Math.atan2(h.y-.08-me.tinggi,Math.hypot(dx,dy))-me.pit)*Math.min(1,d*5)}
 orang.tiap(d,me);tangan.tiap(d);const f=me.j*4.1,b=me.k;K.position.set(me.x+Math.cos(f)*.008*b*Math.cos(me.yaw),me.tinggi+Math.sin(f*2)*.011*b,-me.y);K.rotation.set(me.pit,me.yaw,Math.cos(f)*.0016*b);
 const dlm=me.y>-.1&&me.x<4,N=NADA[suasana],e=dlm?N.R*(1+.25*pt):N.G;eks=eks===null?e:eks+(e-eks)*(1-Math.exp(-d*2.2));R.toneMappingExposure=eks;const r=me.x<10,w=!dlm;for(const[n,v]of[['R1',r],['R0',r],['P0',r],['K0',r],['W1',w],['W0',w]])if(dunia[n])dunia[n].visible=v;for(const q of tempelan)if(q.z==='W')q.g.visible=w&&me.x>-2;
 kb.position.copy(K.position);R.render(S,K)}};
