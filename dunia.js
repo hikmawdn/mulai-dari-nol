@@ -8,7 +8,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
 const NADA={pagi:{R:3.1,G:1.45,s:1.1},siang:{R:2.9,G:1.12,s:1.2},sore:{R:3.2,G:1.75,s:1.15},malam:{R:1.75,G:2.9,s:.2}};
 export const waktuDari=m=>m<300||m>=1080?'malam':m<600?'pagi':m<915?'siang':'sore';
 const TEMPAT={kamar:[2.1,2.75,2.8,-.08],bangun:[1.65,2.5,2.7,-.05],teras:[2.6,-1.15,-2.2,0],rumah:[-.8,-1.2,-2.0,0],halte:[14.4,3.3,2.85,0],kafe:[14.6,-8.4,.1,0]};
-export async function buatDunia({menit:D0,R,ukuran,sentuh,lapis,ana,maju:lapor=()=>{},bunyi,tangan:idTangan,rani}){
+export async function buatDunia({menit:D0,R,ukuran,sentuh,lapis,ana,maju:lapor=()=>{},bunyi,tangan:idTangan,rani,ganti:gantiO}){
 const S=new T.Scene(),K=new T.PerspectiveCamera(64,1,.04,90);K.rotation.order='YXZ';S.add(K);let L=1,H=1;
 const ukur=()=>{[L,H]=ukuran();K.aspect=L/H;K.fov=L/H>1.9?58:L/H<1.2?72:64;K.updateProjectionMatrix()};ukur();
 // ---- muat berkas dengan kemajuan
@@ -35,7 +35,7 @@ let antre=Promise.resolve();const gantiSuasana=w=>antre=antre.then(async()=>{if(
 // ---- benda bergerak
 const pintu={tutup:0,mau:0,poros:new T.Group()},kipas={laju:0,mau:0,sudut:0,poros:new T.Group()},sumbu=new T.Vector3(-Math.sin(.35),0,-Math.cos(.35));pintu.poros.position.set(2.96,0,-.03);kipas.poros.position.set(1.42,1.08,-3.2);S.add(pintu.poros,kipas.poros);
 const badan={x:2.1,y:2.75,yaw:2.8,pit:-.08,vx:0,vy:0,j:0,k:0,tinggi:1.58},zona=()=>badan.y>-.05&&badan.x<3.3?'R':badan.x>11.5?'W':'G',vK=new T.Vector3();
-if(rani){ORANG.rani.id=rani[0];ORANG.rani.kr=rani[1]}
+if(rani){ORANG.rani.id=rani[0];ORANG.rani.kr=rani[1]}for(const k in gantiO||{}){ORANG[k].id=gantiO[k][0];ORANG[k].kr=gantiO[k][1]}
 const orang=new Orang(S,{env:z=>kiniEnv[z]}),tangan=new Tangan(K,null);
 // ---- benda tambahan yang ikut diterangi: ATM, halte, papan kafe, paket, dan barang yang dibeli
 const tempelan=[];const terangiTempel=()=>{for(const q of tempelan){isiSH(q.u,q.x,q.y,q.t||1,suasana,q.z);for(const m of q.m)m.envMap=kiniEnv[q.z]||null}};
@@ -98,10 +98,11 @@ const tx=(mx*c-my*s)*v,ty=(my*c+mx*s)*v,h=1-Math.exp(-d*9);me.vx+=(tx-me.vx)*h;m
 const n=Math.ceil(Math.hypot(me.vx,me.vy)*d/.03)||1;let kena=false;for(let i=0;i<n;i++){const X=me.x+me.vx*d/n,Y=me.y+me.vy*d/n;if(boleh(X,Y)){me.x=X;me.y=Y}else{kena=true;const e=.05;if(boleh(X,me.y))me.x=X;else if(boleh(X,me.y+e)){me.x=X;me.y+=e*.4}else if(boleh(X,me.y-e)){me.x=X;me.y-=e*.4}if(boleh(me.x,Y))me.y=Y;else if(boleh(me.x+e,Y)){me.y=Y;me.x+=e*.4}else if(boleh(me.x-e,Y)){me.y=Y;me.x-=e*.4}}}
 if(kena&&q>.5&&(me.x<-5.6||me.y>4.4||me.y<-9)&&performance.now()-ujung>9000){ujung=performance.now();D.pesan('Jalannya baru sampai sini dulu')}
 const k=Math.hypot(me.vx,me.vy),j0=me.j;me.j+=k*d;if(Math.floor(me.j*1.305)!==Math.floor(j0*1.305)&&k>.4)bunyi.langkah(k>2?1.2:.8);me.k+=((D.goyang?Math.min(1,k/1.5):0)-me.k)*Math.min(1,d*6)}
-let nadaLama=null,lhS=null,lhT=0;/* pandangan berhenti setelah mengarah ke lawan bicara */const D={badan,orang,tangan,pintu,kipas,K,S,zona,peka:1,goyang:true,beku:true,bolehLari:true,bergerak:false,aktif:false,lihat:null,pesan(){},ukur,boleh,lepasSemua,gantiSuasana,setBarang,paket(v){paket.visible=!!v},get suasana(){return suasana},get antre(){return antre},env:z=>kiniEnv[z],
+let nadaLama=null,lhS=null,lhT=0;/* pandangan berhenti setelah mengarah ke lawan bicara */const D={badan,orang,tangan,pintu,kipas,K,S,zona,peka:1,goyang:true,beku:true,bolehLari:true,bergerak:false,aktif:false,lihat:null,pesan(){},ukur,boleh,lepasSemua,gantiSuasana,setBarang,paket(v){paket.visible=!!v},get suasana(){return suasana},get antre(){return antre},env:z=>kiniEnv[z],tempelZ:tempel,halangK,
 taruh(n){const t=TEMPAT[n];Object.assign(badan,{x:t[0],y:t[1],yaw:t[2],pit:t[3],vx:0,vy:0});eks=null;lepasSemua()},
 layar(q){orang.kepala(q,vK).project(K);return[(vK.x*.5+.5)*L,(.5-vK.y*.5)*H]},
 masuk(){if(ukurKota)orang.ukuran(ukurKota);if(D.aktif)return;D.aktif=true;nadaLama=[R.toneMapping,R.toneMappingExposure];R.toneMapping=T.CustomToneMapping;eks=null;ukur()},
+buang(){D.keluar();S.traverse(o=>{o.geometry?.dispose();for(const m of[].concat(o.material||[])){for(const k in m)if(m[k]?.isTexture&&k!=='envMap')m[k].dispose();m.dispose()}});for(const k in kiniEnv)kiniEnv[k]?.dispose?.()},
 keluar(){if(!D.aktif)return;D.aktif=false;lepasSemua();R.toneMapping=nadaLama[0]},
 tick(d){gerak(d);const me=badan;
 if(pintu.tutup!==pintu.mau){const s=Math.sign(pintu.mau-pintu.tutup);pintu.tutup=Math.max(0,Math.min(1,pintu.tutup+s*d*1.6));if(Math.abs(pintu.tutup-pintu.mau)<.001)pintu.tutup=pintu.mau}

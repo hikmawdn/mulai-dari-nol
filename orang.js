@@ -25,7 +25,11 @@ this.kd-=dt;if(this.kd<0)this.kd=2.2+Math.random()*3;t.wajah(/EyeBlink/,this.kd<
 export const ORANG={
 tini:{nama:'Bu Tini',id:'n1',j:'f',kulit:0xe8c4a0,balon:'#ffe0d3',tinta:'#6d3322',jadwal:()=>({x:17.86,y:-3.5,arah:180,g:'diam',z:'W'})},
 rt:{nama:'Pak RT',id:'k1',j:'m',kulit:0xe6c6a8,balon:'#e2efd6',tinta:'#33502a',jadwal:w=>w==='siang'?{x:4.55,y:-3.15,arah:35,g:'diam',z:'G'}:{x:7.5,y:-.43,arah:-90,g:'duduk',z:'G',dy:.01}},
-rani:{nama:'Mbak Rani',id:'a5',kr:'b',j:'f',kulit:0xf2d6ba,balon:'#e9e0f8',tinta:'#4b3a72',jadwal:w=>w==='pagi'?{x:15.55,y:-2.75,arah:-25,g:'diam',z:'W'}:w==='siang'?{x:1.45,y:-4.18,arah:80,g:'diam',z:'G'}:w==='sore'?{jalur:[[-4.6,-3.5],[10.6,-3.5]],g:'jalan',z:'G',x:9,y:-3.5,arah:180}:{x:14.9,y:-2.35,arah:-20,g:'diam',z:'W'}}};
+rani:{nama:'Mbak Rani',id:'a5',kr:'b',j:'f',kulit:0xf2d6ba,balon:'#e9e0f8',tinta:'#4b3a72',jadwal:w=>w==='pagi'?{x:15.55,y:-2.75,arah:-25,g:'diam',z:'W'}:w==='siang'?{x:1.45,y:-4.18,arah:80,g:'diam',z:'G'}:w==='sore'?{jalur:[[-4.6,-3.5],[10.6,-3.5]],g:'jalan',z:'G',x:9,y:-3.5,arah:180}:{x:14.9,y:-2.35,arah:-20,g:'diam',z:'W'}},
+yoga:{nama:'Mas Yoga',id:'b4',j:'m',kulit:0xf0d2b4,jadwal:w=>w==='pagi'?{jalur:[[-4.4,-2.6],[11,-2.6]],g:'jalan',z:'G',x:-2,y:-2.6,arah:0}:w==='siang'?{x:200,y:0,arah:0,g:'diam',z:'G'}:w==='sore'?{x:4.35,y:-1.75,arah:-70,g:'diam',z:'G'}:{x:8.35,y:-3.6,arah:-10,g:'diam',z:'G'}},
+wulan:{nama:'Mbak Wulan',id:'a2',j:'f',kulit:0xf0d2b4,jadwal:w=>w==='pagi'?{x:-1.25,y:-2.05,arah:-120,g:'diam',z:'G'}:w==='siang'?{x:200,y:1,arah:0,g:'diam',z:'G'}:w==='sore'?{jalur:[[13.5,-3.05],[-3.6,-3.05]],g:'jalan',z:'G',x:12,y:-3.05,arah:180}:{x:.35,y:-1.9,arah:-60,g:'diam',z:'G'}},
+udin:{nama:'Bang Udin',id:'p2',j:'m',kulit:0xe6c6a8,jadwal:w=>w==='sore'||w==='malam'?{x:10.85,y:-3.75,arah:125,g:'diam',z:'G'}:{x:200,y:2,arah:0,g:'diam',z:'G'}},
+kurir:{nama:'Mas Eko',id:'b1',j:'m',kulit:0xe0bc98,jadwal:w=>w==='siang'?{jalur:[[13.5,-2.75],[-3.5,-2.75]],g:'jalan',z:'G',x:10,y:-2.75,arah:180}:w==='pagi'?{x:12.2,y:-2.2,arah:-150,g:'diam',z:'G'}:{x:200,y:3,arah:0,g:'diam',z:'G'}}};
 const bayang=()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,4,64,64,62);r.addColorStop(0,'rgba(0,0,0,.62)');r.addColorStop(.5,'rgba(0,0,0,.3)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new T.CanvasTexture(c)};let tB;
 export class Orang{constructor(S,M){this.S=S;this.M=M;this.L=[];this.w=null}
 async muat(){await titikUkur();for(const k in ORANG){const o=ORANG[k];try{await muatGerak(o.j);const t=await buatTokoh(o.id,o.kr||''),b=new Badan(t,o.j),uSH=kosongSH();t.mats.forEach((m,i)=>{terangi(m,uSH,{pantul:.35});if(i===1)m.color.setHex(o.kulit);m.envMap=this.M.env?.('G')||null});t.mesh.castShadow=t.mesh.receiveShadow=false;
@@ -44,7 +48,7 @@ let s=q.tujuYaw-q.yaw;s=Math.atan2(Math.sin(s),Math.cos(s));q.yaw+=s*Math.min(1,
 else if(q.p.g!=='duduk'){const tj=q.obrol?Math.atan2(dx,-dy):(q.p.arah+90)*Math.PI/180;let s=tj-q.yaw;s=Math.atan2(Math.sin(s),Math.cos(s));if(Math.abs(s)>.002){q.yaw+=s*Math.min(1,d*4);this.pasang(q)}}
 // sudut pemain terhadap arah hadap orang itu
 let a=Math.atan2(dx,-dy)-q.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));q.b.tatap=r<4.2&&Math.abs(a)<1.7;q.b.mata=(q.b.mata||V()).set(b.x,b.tinggi,-b.y);q.b.ramah=r<4.2;
-if(!q.p.jalur&&q.p.g!=='duduk')q.b.main(q.obrol&&q.b.bicara>0?'obrol':'diam');q.b.maju(d,laju)}}}
+if(!q.p.jalur&&q.p.g!=='duduk')q.b.main(q.obrol&&q.b.bicara>0?'obrol':'diam');q.b.maju(d,laju);q.sesudah?.(q)}}}
 // ---- tangan pemain
 export class Tangan{constructor(K,M){this.K=K;this.M=M;this.akar=new T.Group();K.add(this.akar);this.uSH=kosongSH();this.t=0;this.aksi=null}
 async muat(id){await titikUkur();if(this.id===id)return;this.id=id;const t=await buatTokoh(id);if(this.id!==id)return;this.akar.clear();this.tk=t;const g=t.mesh.geometry,J=g.attributes.skinIndex,W=g.attributes.skinWeight,nm=t.mesh.skeleton.bones.map(b=>Object.keys(t.tul).find(k=>t.tul[k]===b)),ok=v=>{let m=0,k=0;for(let i=0;i<4;i++){const w=W.array[v*4+i];if(w>m){m=w;k=J.array[v*4+i]}}return/^R_(Forearm|Hand|Finger|UpperArm)/.test(nm[k])};
