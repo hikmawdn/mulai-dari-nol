@@ -402,7 +402,7 @@ B('k_gotong','Kerja bakti','Kumpulkan sampahnya ke tengah.','halaman',M.kumpul({
 B('k_musyawarah','Pimpin musyawarah','Pilih kalimat yang membuat semua mau bicara.','kantor',tny(5,12,[['Dua orang bicara bersamaan','Pak Joko dulu, lalu Bu Sri, semua kebagian',['Diam!','Yang suaranya keras dulu','Saya saja yang bicara']],['"Dananya kurang!"','Kita pilih bersama mana yang paling mendesak',['Ya sudah, batal','Iuran lagi','Salah pusat']],['Yang muda diam saja','Yang muda, menurut kalian bagaimana?',['Yang muda ikut saja','Nanti juga bosan','Lanjut']],['Usulan yang aneh','Menarik. Ceritakan caranya',['Aneh','Ha ha ha','Lain kali saja']],['Sudah jam sepuluh malam','Kita sepakati tiga hal ini, sisanya Minggu depan',['Belum boleh pulang','Ya sudah bubar','Ulang dari awal']]]),['Sepakat untuk rapat lagi.','Dua keputusan, satu piring pisang goreng.','Mufakat sebelum kopinya dingin.']);
 D.n_salam={...D.salaman,id:'n_salam',judul:'Salami tamu undangan',latar:'pelaminr',m:M.ketuk({s:['tamua','tamub','tamuc','tamud'],x:['kerupuk'],px:.12,cara:'muncul',n:14,u:110,jeda:.6,hidup:1.45,y:[150,250],mx:4,kena:'Terima kasih!',tipu:'Itu kerupuk',lolos:'Terlewat',th:['raih','apitR']}),sp:['kerupuk'],hasil:['Ada yang disalami tiga kali. Ada yang pulang belum sempat.','Hampir semua tersapa, termasuk dua yang salah gedung.','Semua tersapa. Pipimu pegal karena tersenyum.']};
 // ===== Versi 21: masak dalam 3D sungguhan, tanpa tangan =====
-import {IRIS,TUMIS,GORENG,ULEK,KUAH,PECAH,BUNGKUS,GERGAJI,PAKU,BAUT,SETRIKA} from './dapur3d.js';
+import {IRIS,TUMIS,GORENG,ULEK,KUAH,PECAH,BUNGKUS,GERGAJI,PAKU,BAUT,SETRIKA,TUANG} from './dapur3d.js';
 const MM=(id,m,cara,o={})=>{const q=D[id];if(!q){console.error('mainan21?',id);return}Object.assign(q,{latar:null,sp:[],tg:[]},o);q.m=m;if(cara)q.cara=cara};
 const cI='Geser pisau dari atas ke bawah mengikuti garis. Bahannya terpotong tepat di tempat kamu menggeser.';
 MM('iris_bawang',IRIS({b:'bawang'}),'Kupas kulitnya, lalu geser pisau dari atas ke bawah mengikuti garis.');
@@ -433,5 +433,180 @@ MM('busi1',BAUT({n:4,arah:-1}),'Putar jarimu mengelilingi baut ke kiri sampai le
 MM('motor_pakde',BAUT({n:6,arah:1,pj:1.6}),'Putar jarimu mengelilingi baut ke kanan sampai kencang.');
 MM('r_perabot',BAUT({n:5,arah:1,jn:'sekrup',pj:1.9}),'Putar jarimu mengelilingi kepala sekrup ke kanan sampai kencang.');
 MM('setrika',SETRIKA({}),'Geser setrika ke seluruh kemeja. Jangan berhenti terlalu lama, nanti gosong.');
+// ===== Versi 22 =====
+const TG_=(id,o,cara='Tahan untuk menuang. Lepas tepat di garis kuning.')=>MM(id,TUANG(o),cara);
+TG_('adonan',{n:4,w:'mangkuk',t:'teko',warna:['#e6d3a4','#f3ead2','#d9b77a']});TG_('cicipi',{n:3,w:'panci',t:'mangkuk',warna:'#f4f1ea',butir:1,v:1.15});TG_('adonan_kue',{n:5,w:'loyang',t:'mangkuk',warna:['#eccb86','#e6bc74'],v:1.1});
+TG_('siram',{n:4,w:'pot',t:'siram',warna:'#79b7d8'});TG_('lab',{n:4,w:'tabung',t:'tabung',warna:['#6fbf73','#d98cb3','#6aa9d8','#e6c04a']});TG_('takjil',{n:5,w:'gelas',t:'teko',warna:['#8a3d12','#c23a2c','#e6d3a4','#5a9a4a']});
+TG_('k_rapat',{n:5,w:'cangkir',t:'teko',warna:['#5a2d12','#8a4a1c'],v:1.1});TG_('k_racik',{n:5,w:'gelas',t:'teko',warna:['#4a2410','#e6d3b4','#8a5a30'],v:1.15});TG_('b_susu',{n:4,w:'botol',t:'teko',warna:'#f5efe0'});
+TG_('k_praktik',{n:5,w:'tabung',t:'tabung',warna:['#5fb8c9','#d87a4a','#8fc06a'],v:1.1});TG_('k_oli',{n:4,w:'panci',t:'botol',warna:['#c98a2a','#a86a1a'],v:1.1});TG_('k_pupuk',{n:5,w:'pot',t:'mangkuk',warna:['#d8cfa8','#b9a36a'],butir:1,v:1.1});
+// ===== Versi 23: enam pelajaran, soalnya mengikuti kelas =====
+const SL_=t=>t.trim().split('\n').map(l=>{const[q,b,...s]=l.split('|').map(x=>x.trim());return[q,b,s]});
+const BIN=[SL_(`Huruf pertama kata "bola"?|b|d|p|a
+Lawan kata "besar"?|kecil|tinggi|luas|berat
+Kata "buku" punya berapa suku kata?|2|1|3|4
+Lengkapi: Ibu memasak di ...|dapur|kasur|kebun|garasi
+Lawan kata "siang"?|malam|pagi|sore|fajar
+Huruf vokal di kata "topi"?|o dan i|t dan p|a dan i|o dan e
+Kalimat tanya diakhiri tanda apa?|?|!|.|,
+Lengkapi: Adik ... susu hangat.|minum|membaca|menyapu|tidur
+Hewan yang namanya diawali huruf K?|kucing|ayam|sapi|burung
+Persamaan kata "senang"?|gembira|marah|takut|lelah
+Mana yang ditulis dengan benar?|Budi pergi ke Bandung.|budi pergi ke bandung.|Budi pergi ke bandung.|budi Pergi ke Bandung.`),SL_(`Persamaan kata "pandai"?|pintar|malas|lambat|ramah
+Lawan kata "hemat"?|boros|irit|rajin|murah
+Kalimat utama paragraf memuat apa?|Gagasan pokok|Nama penulis|Daftar isi|Judul buku
+"Panjang tangan" artinya?|suka mencuri|suka menolong|tinggi badan|rajin bekerja
+"Rendah hati" artinya?|tidak sombong|minder|sedih|pemalu
+Kata depan yang ditulis benar?|di rumah|dirumah|di-rumah|Dirumah
+Kata kerja pasif yang benar?|ditulis|di tulis|di-tulis|menulis
+Bentuk baku?|apotek|apotik|apothek|aputek
+Awalan pada kata "menyapu"?|me-|se-|ter-|ke-
+Cerita tentang hewan yang bertingkah seperti manusia?|fabel|legenda|pidato|berita
+"Buah tangan" artinya?|oleh-oleh|buah segar|jari|kerajinan`),SL_(`Teks yang berisi langkah membuat sesuatu?|teks prosedur|teks berita|puisi|biografi
+Majas: "Angin berbisik di telingaku."|personifikasi|hiperbola|litotes|ironi
+Majas: "Suaranya membelah langit."|hiperbola|litotes|metonimia|ironi
+Bentuk baku?|risiko|resiko|risko|reseko
+Kata tanya untuk mencari alasan?|mengapa|siapa|kapan|di mana
+Pantun terdiri atas berapa baris sebait?|4|2|3|6
+Dua baris pertama pantun disebut?|sampiran|isi|rima|tema
+Kalimat yang memuat pendapat?|Film itu membosankan.|Film itu tayang pukul tujuh.|Film itu berdurasi dua jam.|Film itu buatan 2020.
+Kata hubung pertentangan?|tetapi|dan|karena|agar
+"Kambing hitam" artinya?|orang yang disalahkan|orang kaya|hewan kurban|anak bungsu`),SL_(`Bentuk baku?|izin|ijin|idzin|izzin
+Kalimat efektif?|Para siswa berkumpul.|Para siswa-siswa berkumpul.|Semua para siswa berkumpul.|Banyak siswa-siswa berkumpul.
+Teks yang bertujuan meyakinkan pembaca?|persuasi|narasi|deskripsi|prosedur
+Me- ditambah "sapu" menjadi?|menyapu|mensapu|mesapu|mengsapu
+Me- ditambah "ubah" menjadi?|mengubah|merubah|mengrubah|meubah
+Unsur intrinsik cerita?|alur|penerbit|harga buku|latar belakang penulis
+Simpulan dari fakta khusus ke umum?|induktif|deduktif|campuran|naratif
+Bentuk baku?|analisis|analisa|analisys|analysis
+Sudut pandang cerita dengan tokoh "aku"?|orang pertama|orang kedua|orang ketiga|serbatahu
+Daftar sumber di akhir karya ilmiah?|daftar pustaka|abstrak|lampiran|glosarium`)];
+const IPA3=[SL_(`Kita melihat dengan?|mata|telinga|hidung|lidah
+Hewan yang bertelur?|ayam|kucing|sapi|kambing
+Matahari terbit di sebelah?|timur|barat|utara|selatan
+Yang dibutuhkan tanaman untuk tumbuh?|air dan cahaya|permen|batu|sepatu
+Hewan yang hidup di air?|ikan|ayam|kucing|kuda
+Es yang dipanaskan akan?|mencair|membeku|mengeras|membesar
+Kaki laba-laba berjumlah?|8|6|4|10
+Indra untuk mencium bau?|hidung|kulit|mata|telinga
+Hewan pemakan rumput?|sapi|harimau|elang|ular
+Musim saat sering turun hujan?|musim hujan|musim kemarau|musim panas|musim gugur`),IPA.concat(SL_(`Perubahan air menjadi uap?|menguap|membeku|mencair|mengembun
+Hewan pemakan tumbuhan?|herbivor|karnivor|omnivor|insektivor
+Sumber energi terbesar bagi Bumi?|Matahari|Bulan|angin|minyak
+Benda yang menghantarkan listrik?|tembaga|karet|kayu|plastik
+Organ yang memompa darah?|jantung|paru-paru|lambung|hati
+Gaya yang menarik benda ke bawah?|gravitasi|gesek|magnet|pegas`)),SL_(`Unit terkecil makhluk hidup?|sel|organ|jaringan|atom
+Satuan arus listrik?|ampere|volt|ohm|watt
+Zat dengan pH di bawah 7?|asam|basa|garam|netral
+Organ tempat pertukaran oksigen?|paru-paru|ginjal|lambung|usus besar
+Pigmen hijau daun?|klorofil|hemoglobin|melanin|karoten
+Rumus kecepatan?|jarak ÷ waktu|waktu ÷ jarak|jarak × waktu|massa × waktu
+Lapisan terluar Bumi?|kerak|mantel|inti luar|inti dalam
+Bunyi tidak merambat di?|ruang hampa|air|besi|udara
+Organ yang menyaring darah?|ginjal|lambung|jantung|usus halus
+Simbol unsur besi?|Fe|Be|B|Bs`),SL_(`Organel penghasil energi sel?|mitokondria|ribosom|nukleus|vakuola
+Hukum II Newton?|F = m × a|E = m × c|V = I × R|W = F × s
+Pembawa informasi genetik?|DNA|ATP|glukosa|lipid
+Simbol unsur natrium?|Na|N|Ni|Nt
+Rumus hukum Ohm?|V = I × R|P = m × g|F = m × a|p = F × A
+Ikatan antara ion positif dan negatif?|ionik|kovalen|logam|hidrogen
+Pembelahan sel yang menghasilkan sel kelamin?|meiosis|mitosis|amitosis|osmosis
+Satuan frekuensi?|hertz|joule|pascal|newton
+Gas rumah kaca utama dari pembakaran?|karbon dioksida|neon|helium|argon
+Bilangan pada inti yang menentukan unsur?|jumlah proton|jumlah neutron|jumlah elektron luar|massa total`)];
+const IPS3=[SL_(`Ayah dari Bapak dipanggil?|Kakek|Paman|Kakak|Sepupu
+Orang yang mengajar di sekolah?|guru|dokter|petani|nelayan
+Orang yang menangkap ikan di laut?|nelayan|petani|penjahit|pilot
+Tempat membeli sayur?|pasar|bioskop|bengkel|stasiun
+Nama negara kita?|Indonesia|Malaysia|Thailand|Jepang
+Kendaraan yang berjalan di atas rel?|kereta|bus|kapal|sepeda
+Ibu kota Jawa Barat?|Bandung|Surabaya|Semarang|Serang
+Orang yang menanam padi?|petani|pelaut|sopir|koki
+Tempat menyimpan uang?|bank|pos ronda|pasar|taman
+Lampu merah artinya?|berhenti|jalan|belok|hati-hati`),IPS.concat(SL_(`Rumah adat Minangkabau?|Rumah Gadang|Joglo|Honai|Tongkonan
+Honai adalah rumah adat dari?|Papua|Bali|Aceh|Betawi
+Kegiatan membuat barang disebut?|produksi|konsumsi|distribusi|promosi
+Proklamator Indonesia?|Soekarno dan Hatta|Sudirman|Diponegoro|Kartini
+Garis khayal yang membagi Bumi utara dan selatan?|khatulistiwa|garis bujur|garis pantai|garis tepi`)),SL_(`Kerajaan maritim besar di Sumatra?|Sriwijaya|Majapahit|Mataram|Singasari
+Patih terkenal Majapahit?|Gajah Mada|Hang Tuah|Airlangga|Hayam Wuruk
+Organisasi negara Asia Tenggara?|ASEAN|NATO|OPEC|Uni Eropa
+Menjual barang ke luar negeri?|ekspor|impor|barter|sewa
+Konferensi Asia Afrika 1955 di kota?|Bandung|Jakarta|Surabaya|Medan
+Skala 1:100.000, 1 cm di peta sama dengan?|1 km|100 m|10 km|100 km
+Kebutuhan yang harus dipenuhi dulu?|primer|sekunder|tersier|mewah
+Benua terluas?|Asia|Afrika|Eropa|Australia
+VOC berasal dari negara?|Belanda|Inggris|Portugis|Spanyol
+Gunung api di Selat Sunda?|Krakatau|Rinjani|Agung|Tambora`),SL_(`Kenaikan harga secara umum dan terus-menerus?|inflasi|deflasi|subsidi|devaluasi
+Jika permintaan naik dan penawaran tetap, harga?|naik|turun|tetap|hilang
+Perpindahan penduduk dari desa ke kota?|urbanisasi|transmigrasi|imigrasi|emigrasi
+Bank sentral Indonesia?|Bank Indonesia|Bank Mandiri|BRI|BNI
+Ilmu tentang masyarakat?|sosiologi|geologi|biologi|astronomi
+Organisasi pemuda yang berdiri 20 Mei 1908?|Budi Utomo|PETA|BPUPKI|Jong Java
+Revolusi Industri bermula di?|Inggris|Jepang|India|Mesir
+Garis di peta yang menghubungkan ketinggian sama?|kontur|isobar|isoterm|meridian
+Perang Dunia II berakhir tahun?|1945|1918|1939|1950
+Modal ditambah laba, dikurangi pengambilan pribadi?|modal akhir|utang|beban|piutang`)];
+const ING=[null,SL_(`Bahasa Inggris "kucing"?|cat|dog|cow|bird
+"Apple" artinya?|apel|jeruk|anggur|pisang
+Bahasa Inggris "merah"?|red|blue|green|black
+"Good morning" diucapkan saat?|pagi|siang|malam|mau tidur
+Bahasa Inggris angka 7?|seven|six|eight|five
+"Thank you" artinya?|terima kasih|maaf|permisi|selamat tinggal
+"My mother" artinya?|ibuku|ayahku|kakakku|temanku
+Bahasa Inggris "buku"?|book|pen|bag|desk
+"I am hungry" artinya?|aku lapar|aku haus|aku lelah|aku senang
+Lawan kata "big"?|small|tall|long|old`),SL_(`She ... a student.|is|are|am|be
+They ... football every Sunday.|play|plays|playing|is play
+Bentuk lampau dari "go"?|went|goed|gone|going
+Bentuk jamak dari "child"?|children|childs|childes|childrens
+I have lived here ... 2010.|since|for|at|by
+"Expensive" artinya?|mahal|murah|besar|ramai
+He is ... than his brother.|taller|tall|tallest|more tall
+"Library" artinya?|perpustakaan|toko buku|laboratorium|kantin
+What time ... you wake up?|do|does|is|are
+Bentuk lampau dari "eat"?|ate|eated|eaten|eating`),SL_(`If I ... rich, I would travel.|were|am|will be|be
+The letter ... by Ana yesterday.|was written|wrote|is writing|writes
+"Although" artinya?|meskipun|karena|sehingga|sebelum
+She has ... finished her work.|already|yesterday|ago|tomorrow
+Persamaan kata "important"?|crucial|useless|tiny|boring
+He asked me where I ...|lived|do live|living|am live
+"Achieve" artinya?|mencapai|menolak|meminjam|menunda
+I look forward to ... you.|meeting|meet|met|meets
+Lawan kata "increase"?|decrease|improve|expand|rise
+Neither of them ... right.|is|be|being|were being`)];
+const PKN=[null,SL_(`Lambang negara Indonesia?|Garuda Pancasila|Harimau|Banteng|Komodo
+Sila pertama dilambangkan dengan?|bintang|rantai|pohon beringin|padi dan kapas
+Sila ketiga dilambangkan dengan?|pohon beringin|bintang|kepala banteng|rantai
+Warna bendera Indonesia?|merah putih|putih merah|merah kuning|biru putih
+Semboyan negara kita?|Bhinneka Tunggal Ika|Tut Wuri Handayani|Merdeka|Satu Nusa
+Sila kelima dilambangkan dengan?|padi dan kapas|rantai|bintang|kepala banteng
+Keputusan bersama sebaiknya lewat?|musyawarah|berebut|diam|undian
+Contoh kewajiban di rumah?|merapikan kamar|mendapat makan|disayang|bermain
+Lagu kebangsaan Indonesia?|Indonesia Raya|Halo-Halo Bandung|Garuda Pancasila|Padamu Negeri
+Membersihkan kampung bersama disebut?|gotong royong|lomba|piket|arisan`),SL_(`Pancasila disahkan sebagai dasar negara pada?|18 Agustus 1945|17 Agustus 1945|1 Juni 1945|28 Oktober 1928
+Dasar hukum tertinggi di Indonesia?|UUD 1945|Perda|Keppres|Perpres
+Arti Bhinneka Tunggal Ika?|berbeda tetapi satu|satu suara|maju bersama|merdeka selamanya
+Lembaga pembuat undang-undang bersama presiden?|DPR|KPU|BPK|MA
+Hari lahir Pancasila?|1 Juni|17 Agustus|20 Mei|10 November
+Menghargai teman yang berbeda agama disebut?|toleransi|kompetisi|isolasi|ambisi
+Kepala pemerintahan kabupaten?|bupati|camat|gubernur|lurah
+Penjahit bendera pusaka?|Fatmawati|Kartini|Cut Nyak Dien|Dewi Sartika
+Jumlah sila dalam Pancasila?|5|4|6|7
+Penulis lagu Indonesia Raya?|W.R. Supratman|Ismail Marzuki|Ibu Sud|Kusbini`),SL_(`Lembaga yang menguji undang-undang terhadap UUD?|Mahkamah Konstitusi|Mahkamah Agung|DPD|BPK
+Kekuasaan menjalankan undang-undang?|eksekutif|legislatif|yudikatif|federatif
+Kekuasaan kehakiman?|yudikatif|eksekutif|legislatif|moneter
+Lembaga penyelenggara pemilu?|KPU|KPK|MPR|BPK
+Hak yang melekat pada setiap manusia sejak lahir?|hak asasi|hak cipta|hak sewa|hak paten
+Lembaga pemeriksa keuangan negara?|BPK|KPU|MK|DPD
+Bentuk negara Indonesia?|kesatuan|serikat|kerajaan|konfederasi
+Kepala pemerintahan provinsi?|gubernur|bupati|wali kota|camat
+Sila yang mendasari musyawarah mufakat?|keempat|pertama|kedua|kelima
+Deklarasi Universal HAM disahkan PBB tahun?|1948|1928|1955|1966`)];
+const SDH=new Set(),tkt=k=>k<3?0:k<6?1:k<9?2:3,soal23=B=>e=>{if(!e.Q){const L=B[tkt(e.kl)]||B.find(Boolean);let s=L.filter(q=>!SDH.has(q[0]));if(s.length<5){L.forEach(q=>SDH.delete(q[0]));s=L}e.Q=kocok(s)}const q=e.Q[e.i%e.Q.length];SDH.add(q[0]);return{q:q[0],o:opsi(q[1],q[2])}};
+const K23=(id,n,B,h)=>d(id,n,'Pilih jawaban yang benar.','kelas_',M.pilih({n:5,wkt:13,papan:1,soal:soal23(B)}),h);
+K23('kuis_bin','Kuis bahasa Indonesia',BIN,['Bahasa sendiri, tapi tetap bikin bingung.','Lumayan. Dua kata perlu dikenali lagi.','Semua benar. Bu Guru meminjam kalimatmu untuk contoh.']);
+K23('kuis_ipa','Kuis IPA',IPA3,['Jawabanmu membuat Bu Guru berpikir.','Sebagian besar benar.','Semua benar. Kamu ditunjuk membawa globe.']);
+K23('kuis_ips','Kuis IPS',IPS3,['Kamu memindahkan satu gunung ke pulau lain.','Lumayan. Petanya perlu dilihat lagi.','Semua benar. Petanya hafal.']);
+K23('kuis_ing','Kuis bahasa Inggris',ING,['Bu Guru bilang "nice try". Kamu harus mencari artinya dulu.','Lumayan. Logatnya sudah meyakinkan.','Perfect! Sekarang kamu dipanggil kalau ada turis.']);
+K23('kuis_pkn','Kuis PPKn',PKN,['Burung garudanya menoleh, tapi bukan ke arahmu.','Lumayan. Sila yang tertukar cuma dua.','Semua benar. Kamu ditunjuk membaca teks upacara.']);
 export {D};
 export const kode=Object.keys(D);
